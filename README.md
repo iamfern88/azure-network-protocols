@@ -37,7 +37,7 @@ Tools and technologies</h2>
 <p><img width="1674" height="1218" alt="image" src="https://github.com/user-attachments/assets/1eac38c2-db76-47c9-8e81-dbf848737cff" />
 </p>
 
--The diagram above shows my networking lab environment. I used my MacBook to remotely connect to a Windows 10 virtual machine through Microsoft Remote Desktop. From Windows, I communicated with an Ubuntu virtual machine using its private IP address. I used Wireshark to capture and analyze network traffic, including ICMP, SSH, and DNS.</h4>
+- The diagram above shows my networking lab environment. I used my MacBook to remotely connect to a Windows 10 virtual machine through Microsoft Remote Desktop. From Windows, I communicated with an Ubuntu virtual machine using its private IP address. I used Wireshark to capture and analyze network traffic, including ICMP, SSH, and DNS.</h4>
   
 <h2>Actions and Observations</h2>
 
