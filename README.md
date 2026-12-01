@@ -2,17 +2,23 @@
 <img src="https://i.imgur.com/Ua7udoS.png" alt="Traffic Examination"/>
 </p>
 
-<h1>Network Security Groups (NSGs) and Inspecting Traffic Between Azure Virtual Machines</h1>
-In this tutorial, we observe various network traffic to and from Azure Virtual Machines with Wireshark as well as experiment with Network Security Groups. <br />
+<h1>Azure Network Protocols and Traffic Analysis
+Project Overview</h1>
+This project demonstrates how to configure Azure virtual machines, analyze network traffic using Wireshark, test communication between Windows and Ubuntu virtual machines, and troubleshoot connectivity using Azure Network Security Groups (NSGs).
+The lab focuses on ICMP, SSH, and DNS traffic to demonstrate how network communication works and how security rules affect connectivity. <br />
 
 
-<h2>Environments and Technologies Used</h2>
+<h2>Lab Environment
+Tools and technologies</h2>
 
 - Microsoft Azure (Virtual Machines/Compute)
-- Remote Desktop
-- Various Command-Line Tools
-- Various Network Protocols (SSH, RDH, DNS, HTTP/S, ICMP)
-- Wireshark (Protocol Analyzer)
+- Windows 10 virtual machine
+- Ubuntu Linux virtual machine
+- PowerShell
+- SSH
+- DNS
+- ICMP
+- Azure Network Security Groups
 
 <h2>Operating Systems Used </h2>
 
@@ -26,6 +32,13 @@ In this tutorial, we observe various network traffic to and from Azure Virtual M
 - Define Security Rules to Inspect Traffic
 - Traffic Evaluation and Logging
 
+<h2>Lab Environment</h2>
+  
+<p><img width="1674" height="1218" alt="image" src="https://github.com/user-attachments/assets/1eac38c2-db76-47c9-8e81-dbf848737cff" />
+</p>
+
+-The diagram above shows my networking lab environment. I used my MacBook to remotely connect to a Windows 10 virtual machine through Microsoft Remote Desktop. From Windows, I communicated with an Ubuntu virtual machine using its private IP address. I used Wireshark to capture and analyze network traffic, including ICMP, SSH, and DNS.</h4>
+  
 <h2>Actions and Observations</h2>
 
 <p>
