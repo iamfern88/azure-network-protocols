@@ -3,7 +3,7 @@
 </p>
 
 <h1>Azure Network Protocols and Traffic Analysis
-Project Overview</h1>
+Project</h1>
 This project demonstrates how to configure Azure virtual machines, analyze network traffic using Wireshark, test communication between Windows and Ubuntu virtual machines, and troubleshoot connectivity using Azure Network Security Groups (NSGs).
 The lab focuses on ICMP, SSH, and DNS traffic to demonstrate how network communication works and how security rules affect connectivity. <br />
 
@@ -39,57 +39,91 @@ Tools and technologies</h2>
 
 - The diagram above shows my networking lab environment. I used my MacBook to remotely connect to a Windows 10 virtual machine through Microsoft Remote Desktop. From Windows, I communicated with an Ubuntu virtual machine using its private IP address. I used Wireshark to capture and analyze network traffic, including ICMP, SSH, and DNS.</h4>
   
-<h2>Actions and Observations</h2>
+<h2>Step 1: Create the Azure Resource Group</h2>
 
-<p>
-<img src="https://i.imgur.com/GsRnimP.png[/img] height="80%" width="80%" alt="Disk Sanitization Steps"/>
-</p>
-<p>
-Cloud Infrastructure Setup (Microsoft Azure)
-  
-- Created and configured a resource group to manage cloud resources efficiently
-- Deployed a Windows 10 virtual machine, allowing Azure to automatically provision a virtual network and subnet
-- Provisioned a Linux (Ubuntu) virtual machine within the same resource group and virtual network
-- Configured username/password authentication for secure access
-- Ensured both virtual machines operated within the same virtual network and subnet to enable internal communication
-</p>
-<br />
+Create a resource group to organize the Azure resources used in this lab.
 
-<p>
-<img src="https://i.imgur.com/87KdB4E.png[/img] height="80%" width="80%" alt="Disk Sanitization Steps"/>
-</p>
-<p>
-Remote Access & Network Analysis Setup
+- Sign in to the Microsoft Azure Portal.
+- Search for <b>Resource groups</b>.
+- Select <b>Create</b>.
+- Select the subscription used for the lab.
+- Enter the resource group name and select the Azure region.
+- Review the configuration and select <b>Create</b>.
+- Open the resource group to verify that it was created.
 
-- Installed Microsoft Remote Desktop on macOS to enable secure remote access to a Windows 10 virtual machine
-- Established remote connection to a cloud-hosted Windows environment for system management and testing
-- Installed Wireshark to capture and analyze network traffic
-- Performed basic network packet analysis to monitor and evaluate communication between systems
-</p>
-<br />
+-Screenshot 1: Resource group creation settings.
 
-<p>
-<img src="https://i.imgur.com/et4Tyvd.png[/img] height="80%" width="80%" alt="Disk Sanitization Steps"/>
-</p>
-<p>
-<img src="https://i.imgur.com/y2AsdOg.png[/img] height="80%" width="80%" alt="Disk Sanitization Steps"/>
-</p>
-<p>
-Network Traffic Analysis (ICMP Testing)
+-Screenshot 2: Resource group used in the lab.
 
-- Installed and configured Wireshark within a Windows 10 virtual machine to capture live network traffic
-- Initiated packet captures and applied ICMP filters to isolate specific network activity
-- Retrieved and utilized the private IP address of a linux (Ubuntu) virtual machines for connectivity testing
-- Executed ping test (ICMP requests/replies) between virtual machines to validate network communication
-- Analyzed packet date to verify successful transmission and troubleshoot connectivity within a virtual network
-</p>
-<br />
+The resource group provides a central location for organizing and managing the Azure resources used in the lab.
 
-<p>
-<img src="https://i.imgur.com/tOuDxb5.png[/img] height="80%" width="80%" alt="Disk Sanitization Steps"/>
-</p>
-<p>
-Network Monitoring & External Connectivity Testing
+<h2>Step 2: Create the Windows 10 Virtual Machine</h2>
+
+Deploy a Windows virtual machine to run network tests and capture traffic with Wireshark.
+
+- In the Azure portal, search for <b>Virtual machines</b>.
+- Select <b>Crate</b> and choose <b>Azure virtual machines</b>.
+- Select the subscription and resource group created for the lab.
+- Enter the virtual machine name and select the appropriate region.
+- Choose the Windows image used in the lab.
+- Configure the VM size, administrator credentials, and required network settings.
+- Review the configuration and select <b>Create</b>.
+- Wait for deployment to finish.
+- Open the VM overview and record its private IP address.
+
+-Screenshot 3: Windows VM configuration
+
+-Screenshot 4: Windows VM deployment or overview.
+
+-Screenshot 5: Windows VM networking details showing its private IP address.
+
+The Windows VM provides the environment used to initiate connectivity tests and inspect network traffic.
+
+<h2>Step 3:Create the Ubuntu Virtual Machine</h2>
+
+Deploy a Linux virtual machine to act as the destination for connectivity and SSH tests. 
+
+- Return to <b>Virtual machines</b> in the Azure portal.
+- Select <b>Create</b> and choose <b>Azure virtual machine</b>.
+- Select the same subscription and lab resource group.
+- Enter the Ubuntu VM name and select the appropriate region.
+- Choose the Ubuntu image used in the lab.
+- Configure the VM size, authentication method, and network settings.
+- Verify the virtual network and subnet configuration required for private communication with the Windows VM.
+- Review and create the VM.
+- Open the Ubuntu VM overview and record its private IP address.
+- Verify that both VMs are deployed and note their private IP addresses.
+
+-Screenshot 6: Ubuntu VM configuration.
+
+-Screenshot 7: Ubuntu VM overview and private IP address.
+
+-Screenshot 8: Both VMs listed in Azure.
+
+Both virtual machines are deployed and ready for the network tests. Their private IP addresses will be used to identify the source and destination of the traffic.
+
+<h2>Step 4:Install and Open Wireshark</h2>
+
+Capture and inspect network packets generated during the lab.
+
+- Connect to the Windows VM using Microsoft Remote Desktop.
+- Open a web browser inside the Windows VM.
+- Navigate to the official Wireshark download website and download the appropriate Windows Installer.
+- Run the installer and follow the installation prompts.
+- Open Wireshark.
+- Select the network interface that carries the VM's network traffic.
+- Start a packet capture.
+- Generate network traffic in PowerShell while the capture is running.
+
+-Screenshot 9: Wireshark installed and open in the windows VM.
+
+-Screenshot 10: Available network interfaces before selecting the capture interface.
+
+-Screenshot 11: Live packet capture in progress.
+
+Wireshark captures network packets so that protocols, source and destination addresses, and communication patterns can be examined.
+
+<h2>Step 5: Test ICMP Connectivity Between the VMs</h2>
 
 - Monitored ICMP request and reply traffic using Wireshark to analyze communication between virtual machines
 - Utilized Command Prompt/Powershell within a Windows 10 virtual machine to execute network diagnostics
