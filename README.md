@@ -125,46 +125,64 @@ Wireshark captures network packets so that protocols, source and destination add
 
 <h2>Step 5: Test ICMP Connectivity Between the VMs</h2>
 
-- Monitored ICMP request and reply traffic using Wireshark to analyze communication between virtual machines
-- Utilized Command Prompt/Powershell within a Windows 10 virtual machine to execute network diagnostics
-- Performed connectivity tests to external hosts (e.g., Google) using ping commands
-- Captured and analyzed network traffic to observe external vs. internal communication behavior
-- Validated outbound network connectivity and assessed response patterns through packet inspection 
-</p>
-<br />
+Verify whether the Windows VM can communicate with Ubuntu VM using ICMP echo requests and replies.
 
-<p>
-<img src="https://i.imgur.com/ab6ulMi.png[/img] height="80%" width="80%" alt="Disk Sanitization Steps"/>
-</p>
-<p>
-<p>
-<img src="https://i.imgur.com/TVP6bun.png[/img] height="80%" width="80%" alt="Disk Sanitization Steps"/>
-</p>
-<p>
-<p>
-<img src="https://i.imgur.com/8Ebspan.png[/img] height="80%" width="80%" alt="Disk Sanitization Steps"/>
-</p>
-<p>
-<p>
-<img src="https://i.imgur.com/6HBvclz.png[/img] height="80%" width="80%" alt="Disk Sanitization Steps"/>
-</p>
-<p>
-Network Security Group (NSG) Testing & Traffic Conrol
+- Connect to the Windows Vm.
+- Open PowerShell.
+- Enter the following command, replacing the placeholder with the Ubuntu VM's private IP address: ping <Ubuntu-private-IP>
+- Observe whether the Ubuntu VM reponds.
+- Open Wireshark and enter the following display filter: icmp
+- Press Enter to apply the filter.
+- Examine the captured ICMP packets.
+- Select an echo request or echo reply and inspect its source and destination addresses.
 
-- Conducted continuous ICMP testing between Windowsand Linux virtual machines to monitor real-time connectivity
-- Configured Nertwork Security Group (NSG) rules ro block inbound ICMP traffic to a virtual machine
-- Observed and analyzed dropped packets using Wireshark and command-line ping results
-- Re-enabled ICMP traffic within NSG settings to restore connectivity between systems
-- Validated network rule changes by confirming traffic flow resumption and successful ping responses
-- Demonstrated unsderstanding of firewall rules, network security controls, and traffic filtering in a cloud environment
-</p>
-<br />
+-Screenshot 12: PowerShell showing the ping command and its results.
 
-<p>
-<img src="https://i.imgur.com/sJdctRu.png[/img] height="80%" width="80%" alt="Disk Sanitization Steps"/>
-</p>
-<p>
-SSH Traffic Analysis & Secure Remote Access
+-Screenshot 13: Wireshark showing the icmp display filter and captured packets.
+
+-screenshot 14: Packet details showing the source and destination IP addresses.
+
+Successful ping responses indicate that ICMP communication is working between the VMs. Wireshark provides packet-level evidence of the requests and replies. If the ping fails, document the actual result and investigate the VM networking and security rules rather than assuming connectivity succeeded.
+
+<h2>Step 6: Block and Restore ICMP using a Network Security Group</h2>
+
+Demonstrate how an Azure Network Security Group rule can block and restore ICMP connectivity.
+
+<b>Part A: Block ICMP Traffic</b>
+
+- In Azure, open the Ubuntu VM.
+- Navigate to its networking settings and identify the associated Network Security Groups.
+- Open the NSG's inbound security rules.
+- Create or modify an appropriate rule to deny inbound ICMP traffic from the Windows VM's source network or IP address.
+- Ensure the rule has the correct priority and that no higher-priority rule overrides it.
+- Return to the Windows VM.
+- Start a continuous ping test: ping -t <Ubuntu-ptivate-IP>
+- Observe whether the ping requests stop receiving replies.
+- In Wireshark, keep the icmp filter active and examine the packets during the test.
+
+-Screenshot 15: NSG inbound rule showing the ICMp restriction.
+
+-Screenshot 16: PowerShell showing the ping test after the rule is applied.
+
+-Screenshot 17: Wireshark showing the ICMP packets during the blocked test.
+
+<b>Part B: Restore ICMP traffic</b>
+
+- Return to the Ubuntu VM's associated NSG.
+- Disable or remove the test deny rule, or restore the appropriate allow configuration.
+- Verify that the required ICMP traffic is permitted.
+- Return to PowerShell and observe whether ping replies resume.
+- Examine the new ICMP traffic in Wireshark.
+
+-Screenshot 18: NSG rule after restoring the configuration.
+
+-Screenshot 19: PowerShell showing successful ping replies.
+
+-Screenshot 20: Wireshark showing the restored ICMP communication.
+
+Compare the connectivity results before, during, and after the rule change. This demonstrates how NSG rules affect network communication. Document the actual results you observed. If the traffic does not behave as expected, investigate the rule priority, source and destination, protocol, and other network controls.
+
+<h2>Step 7: Establish an SSH Connection to Ubuntu</h2>
 
 - Captured and analysed SSH traffic using Wireshark within a Windows 10 virtual machine
 - Applied protocol-specific filters to isolate SSH (Secure Shell) network activity
