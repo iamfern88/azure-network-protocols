@@ -8,8 +8,9 @@ This project demonstrates how to configure Azure virtual machines, analyze netwo
 The lab focuses on ICMP, SSH, and DNS traffic to demonstrate how network communication works and how security rules affect connectivity. <br />
 
 
-<h2>Lab Environment
-Tools and technologies</h2>
+<h2>Lab Environment</h2>
+
+Tools and technolgies
 
 - Microsoft Azure (Virtual Machines/Compute)
 - Windows 10 virtual machine
@@ -32,7 +33,7 @@ Tools and technologies</h2>
 - Define Security Rules to Inspect Traffic
 - Traffic Evaluation and Logging
 
-<h2>Lab Environment</h2>
+<h2>Network diagram</h2>
   
 <p><img width="1674" height="1218" alt="image" src="https://github.com/user-attachments/assets/1eac38c2-db76-47c9-8e81-dbf848737cff" />
 </p>
@@ -62,7 +63,7 @@ The resource group provides a central location for organizing and managing the A
 Deploy a Windows virtual machine to run network tests and capture traffic with Wireshark.
 
 - In the Azure portal, search for <b>Virtual machines</b>.
-- Select <b>Crate</b> and choose <b>Azure virtual machines</b>.
+- Select <b>Create</b> and choose <b>Azure virtual machines</b>.
 - Select the subscription and resource group created for the lab.
 - Enter the virtual machine name and select the appropriate region.
 - Choose the Windows image used in the lab.
@@ -156,11 +157,11 @@ Demonstrate how an Azure Network Security Group rule can block and restore ICMP 
 - Create or modify an appropriate rule to deny inbound ICMP traffic from the Windows VM's source network or IP address.
 - Ensure the rule has the correct priority and that no higher-priority rule overrides it.
 - Return to the Windows VM.
-- Start a continuous ping test: ping -t <Ubuntu-ptivate-IP>
+- Start a continuous ping test: ping
 - Observe whether the ping requests stop receiving replies.
 - In Wireshark, keep the icmp filter active and examine the packets during the test.
 
--Screenshot 15: NSG inbound rule showing the ICMp restriction.
+-Screenshot 15: NSG inbound rule showing the ICMP restriction.
 
 -Screenshot 16: PowerShell showing the ping test after the rule is applied.
 
@@ -184,67 +185,59 @@ Compare the connectivity results before, during, and after the rule change. This
 
 <h2>Step 7: Establish an SSH Connection to Ubuntu</h2>
 
-- Captured and analysed SSH traffic using Wireshark within a Windows 10 virtual machine
-- Applied protocol-specific filters to isolate SSH (Secure Shell) network activity
-- Established secure remote access to a Linux (Ubuntu) virtual machine via SSH using private IP addressing
-- Authenticated and excuted commands within a remote Linux session to simulate administrative tasks
-- Monitored encrypted SSH traffic in real time to understand secure communication behavior
-- Validated session termination and traffic patterns upon closing the SSH connection
-</p>
-<br />
+Connect remotely to the Ubuntu VM and identify SSH traffic in Wireshark
 
-<p>
-<img src="https://i.imgur.com/3RoYHVD.png[/img] height="80%" width="80%" alt="Disk Sanitization Steps"/>
-</p>
-<p>
-DNS Traffic Analysis & Name Resolution Testing
+- Connect to the Windows VM and open PowerShell.
+- Enter the following command, replacing the private IP address with the Ubuntu VM's actual address: ssh labuser@Ubuntu-private-IP
+- If prompted, verify the host fingerprint before accepting it.
+- Enter the required authentication credentials.
+- After connecting, run a simple command such as: hostname
+- Observe the returned hostname to verify that commands are running on the remote Ubuntu VM.
+- Open another PowerShell window or return to Wireshark.
+- Enter the following display filter: ssh
+- Examine the captured packets and inspect the source and destination addresses.
+- Type exit in the SSH session to disconnect.
 
-- Captured and analyzed DNS traffic using Wireshark within a Windows 10 virtual machine
-- Applied protocol filters to isolate DNS query and response traffic
-- Utilized command-line tools (nslookup) to perform domain name resolution for external sites (e.g., Google and The Walt Disney Company
-- Mapped domain names to corresponding IP addresses to validate DNS functionality
-- Observed and analyzed real-time DNS queries in packet captures to understand network resolution processes
+-Screenshot 21: PowerShell showing the SSH command.
 
-<h2>Networking lab project section covering:</h2>
+-Screenshot 22: Successful remote session and hostname output.
+
+-Screenshot 23: Wireshark displaying SSH traffic with the ssh filter.
+
+The Successful SSH session demonstrates remote access to Linux. Wireshark can identify SSH traffic, while the contents of the encrypted session are not ordinarily readable as plaintext.
+
+<h2>Step 8: Analyze DNS Queries</h2>
+
+Observe how DNS queries are generated when domain names are resolved to IP addresses.
+
+- In the Windows VM, open PowerShell.
+- Open Wireshark and begin capturing traffic on the appropriate interface.
+- Enter the following display filter: dns
+- In PowerShell, query a domain name: nslookup google.com
+- Run a second query: nslookup disney.com
+- Observe the DNS server and the returned IP addresses in the command output.
+- Return to Wireshark and inspect the DNS queries and responses.
+- Select a DNS packet to examine its detail, including the queries name, query type, and response information where available.
+
+-Screenshot 24: PowerShell showing the Google DNS lookup.
+
+-Screenshot 25: PowerShell showing the Disney DNS lookup.
+
+-Screenshot 26: Wireshark displaying DNS packets with the dns filter.
+
+-Screenshot 27: Expanded packets details showing a DNS query or reponse.
+
+DNS tranlates domain names into IP addresses. The nslookup results demonstrate name resolution, while Wireshark shows the DNS traffic generated during the tests.
+
+<h2>Project Evidence Checklist</h2>
   
-  -ICMP (ping)
-  
-  -DNS resolution
-  
-  -SSH
-  
-  -Network security (NSG)
-  
-  -Packet analysis (Wireshark)
-
-  -Network troubleshooting
-
-  -TCP/IP
-
-  -Command-line troubleshooting
-
-  -Azure Virtual Machines
-
-  -Windows 10 administration
-
-  -Ubuntu Linux
-
-  -Firewall configuration
-
-  -Inbound/Outbound rules
-
-  -Connectivity testing
-
-  -Remote Desktop Protocol (RDP)
-
-  -Network Security Groups (NSG)
-
-  -Network diagnostics
-
-  -Cloud infrastructure
-<br />
-
-
-<h2>Lesson Learned:</h2>
-
-Developed hands-on experience with cloud-based virtual machines, network traffic analysis, and security configurations. Gained a deeper understanding of how protocols like ICMP, DNS, and SSH function within a virtual network, along with the impact of firewall rules on connectivity and system communication.
+  - Resource group creation
+  - Windows VM configuration and overview
+  - Ubuntu VM configuration and overview
+  - Both VMs and their private IP addresses
+  - Wireshark installation and live capture
+  - ICMP ping command and packets details
+  - NSG rule blocking ICMP and the observed result
+  - Restored ICMP connectivity
+  - SSH command, remote session, and packet capture
+  - DNS lookup commands, results, and packet details
