@@ -213,15 +213,17 @@ Observe how DNS queries are generated when domain names are resolved to IP addre
 - In the Windows VM, open PowerShell.
 - Open Wireshark and begin capturing traffic on the appropriate interface.
 - Enter the following display filter: dns
-- In PowerShell, query a domain name: nslookup google.com
-- Run a second query: nslookup disney.com
+- In PowerShell, query a domain name: nslookup disney.com
+- Run a second query: nslookup pixar.com
 - Observe the DNS server and the returned IP addresses in the command output.
 - Return to Wireshark and inspect the DNS queries and responses.
 - Select a DNS packet to examine its detail, including the queries name, query type, and response information where available.
 
--Screenshot 24: PowerShell showing the Google DNS lookup.
+<img width="1970" height="1390" alt="image" src="https://github.com/user-attachments/assets/51f57151-7ccb-4178-b55c-3ce3dd67546b" />
 
--Screenshot 25: PowerShell showing the Disney DNS lookup.
+-Screenshot 24: PowerShell showing the Disney DNS lookup.
+
+-Screenshot 25: PowerShell showing the Pixar DNS lookup.
 
 -Screenshot 26: Wireshark displaying DNS packets with the dns filter.
 
